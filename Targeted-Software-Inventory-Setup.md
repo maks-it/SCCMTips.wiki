@@ -1,3 +1,7 @@
+Let's suppose that we need to have refreshed data about some critical for your enterprise software daily. How is it possible to achieve?
+
+Know and suggested solutions around the internet is to schedule daily Hardware Inventory cycle and disable Software Inventory as according to them it's useless. I'm not agree and in this tutorial I try to explain why.
+
 
 |SQL View|Description|
 |---|---|
