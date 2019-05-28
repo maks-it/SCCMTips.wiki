@@ -68,6 +68,9 @@ C:\Program Files\Google\Chrome
 
 ![Product DisplayName Config](images/2019-05-28_103604.png)
 
+## Retrive software scan results
+
+**Basic query syntax**
 ```
 SELECT
     [ResourceID]
@@ -79,7 +82,10 @@ SELECT
   FROM [v_GS_SoftwareProduct]
   WHERE [ProductName] = 'Google Chrome'
 ```
+Result will be like this:
+![Basic query result](2019-05-28_105602.png)
 
+**Reverse engineered view + host names detail**
 
 ```
 SELECT DISTINCT
@@ -93,6 +99,9 @@ SELECT DISTINCT
   INNER JOIN v_R_System AS rv ON si.ClientId = rv.ResourceID
   WHERE sp.ProductName like 'Google%Chrome'
 ```
+
+Result will be like this:
+![Advanced query result](2019-05-28_110632.png)
 
 
 # Pros & Cons of both methods
