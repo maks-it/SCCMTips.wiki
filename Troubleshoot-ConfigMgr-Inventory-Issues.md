@@ -15,6 +15,8 @@ When troubleshooting a client PC, the InventoryAgent.log will never say that it 
 |3|{00000000-0000-0000-0000-000000000003}|Discovery Inventory - (ConfigMgr Control Panel Applet - Discovery Data |Collection Cycle)
 |4|{00000000-0000-0000-0000-000000000010}|File Collection - (ConfigMgr Control Panel Applet - File Collection Cycle)|
 
+[Full List](SCCM-Client-Actions)
+
 In this example is shown Hardware Inventory, but if you need to troubleshoot any of the other inventory types the process is exactly the same.
 
 Simply replace the Hardware Inventory GUID with the appropriate GUID ID.
