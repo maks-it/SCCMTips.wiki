@@ -152,3 +152,4 @@ Each method is valid, depends of your requirements and circumstances. Let's see 
 |More accurate results, as *.exe header description is more difficult to fake, instead of registry key|Specific configuration required|
 |Best for very specific and frequent Inventory Cycles|Slower in case of wrong setup|
 |Delta data upload support||
+|Scheduled and runs separatelly from Hardware Inventory Cycle||
