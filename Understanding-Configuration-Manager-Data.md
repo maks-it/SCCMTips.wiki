@@ -289,3 +289,101 @@ The authors recommend creating software metering rules for any software that has
 
 It is not necessary or ideal to create software metering rules for products installed on every computer in your environment, such as Microsoft Word, due to the amount of overhead and data collected by the software metering Inventory.
 >>>
+
+# Using Status Message Classes
+Although status messages are not gathered from inventory classes, they contain the details and results of ConfigMgr client actions. For example, when a deployment is sent to a ConfigMgr client, it sends a status message back the ConfigMgr server, saying that it has received the deployment notice. When the ConfigMgr client starts to download an application, the client sends a status message indicating that the download has started. Table 3.7 lists the status message data views.
+
+### TABLE 3.7 Status Message Data Views
+|SQL View|Description|
+|---|---|
+|v_StatusMessage|Provides status messages. This view is generally used in conjunction with v_StatMsgAttributes and|
+|v_StatMsgInsStrings|to get the complete status message information.|
+|v_StatMsgAttributes|Lists the attributes for a status message.|
+|v_StatMsgInsStrings|Lists status messages.|
+
+The query shown in Listing 3.7 returns the last ConfigMgr backup for each site server. Notice that the stat.MessageID is 5035. Figure 3.7 shows the results of this query.
+
+03fig07.jpg
+FIGURE 3.7 Status message sample results.
+
+### LISTING 3.7 Status Message Sample Query
+```
+SELECT
+  stat.MachineName as 'Server',
+  max(Time) as Time
+FROM
+  dbo.v_StatusMessage as stat
+WHERE
+  stat.Component = 'SMS_SITE_BACKUP'
+  AND stat.MessageID = 5035
+GROUP BY
+    stat.MachineName
+```
+
+# Using State Messages
+Specific components of ConfigMgr clients use state messages to report details of a specific event, such as software updates, client health, and configuration items. State messages are broken into topic types, which identify the client component, and the StateID, which identifies a specific status for the component. Each topic type contains multiple state IDs. The v_StateName SQL view maps topic types and their respective state IDs to a descriptive state name. Popular views that use state messages are identified in Table 3.8.
+
+### TABLE 3.8 State Message Views
+|SQL View|Description|
+|---|---|
+|v_StateName|Maps topic types and their state IDs to descriptive names.|
+|v_ClientHealthState|Provides the last client health state reported by ConfigMgr clients.|
+|v_CIAssignmentStatus|Provides the evaluation state messages for assigned configuration items (CIs).|
+|v_UpdateComplianceStatus|Provides the compliance state for software updates scanned by ConfigMgr clients.|
+
+The query shown in Listing 3.8 returns the last enforcement message for software updates scanned by the system named GJ5. Sample results from this query are shown in Figure 3.8.
+
+03fig08_alt.jpg
+FIGURE 3.8 Software update state message sample results.
+
+### LISTING 3.8 Software Update State Message Sample Query
+```
+SELECT
+  sys.Name0,
+  UI.ArticleID,
+  UI.BulletinID,
+  UI.Title,
+  sn.StateName as Status
+FROM
+  v_UpdateComplianceStatus UCS
+  JOIN v_UpdateInfo UI ON UCS.CI_ID = UI.CI_ID
+  JOIN v_R_System sys ON UCS.ResourceID=sys.ResourceID
+  JOIN v_StateNames sn ON UCS.LastEnforcementMessageID=sn.StateID
+WHERE
+  sys.Netbios_Name0 LIKE 'GJ5'
+  AND sn.TopicType = '402'
+ORDER BY
+  ui.ArticleID,
+  sn.StateName
+```
+
+TIP: State Messages
+>>>
+Refer to https://technet.microsoft.com/en-us/library/bb932203.aspx for a list of topic types and their state messages reported by ConfigMgr clients. Note that although the link is for ConfigMgr 2007, the information also applies to later versions of ConfigMgr.
+>>>
+
+# Using Collection Data Classes
+There are several SQL views for collection classes—one for each collection within your environment. From an administrator’s perspective, however, there are only two SQL views you need to use, as shown in Table 3.9.
+
+### TABLE 3.9 Collection Data Views
+|SQL View|Description|
+|v_Collection|Lists all collections and the CollectionID of each.|
+|v_FullCollectionMembership|Lists the membership of each collection (user account, computer, and security group).|
+
+Running the query in Listing 3.9 provides a list of all computer names within the All Systems collection. Sample results are shown in Figure 3.9.
+
+03fig09.jpg
+FIGURE 3.9 Collection data sample results.
+
+LISTING 3.9 Collection Data Sample Query
+```
+SELECT
+  RV.Netbios_Name0,
+  RV.User_Name0
+FROM
+  dbo.v_R_System_Valid RV
+  INNER JOIN dbo.v_FullCollectionMembership FCM ON RV.ResourceID = FCM.ResourceID
+  INNER JOIN dbo.v_Collection Coll ON FCM.CollectionID = Coll.CollectionID
+WHERE
+   Coll.Name = 'All Systems'
+```
