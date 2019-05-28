@@ -105,20 +105,19 @@ Result will be like this:
 ![Advanced query result](images/2019-05-28_110632.png)
 
 # Pros & Cons of both methods
+Each method is valid, depends of your requirements and circumstances. Let's see Pros & Cons according to my personal opinion.
 
 ## Hardware Inventory
 
 |Pros|Cons|
 |---|---|
 |Fast, as scans registry keys|Less accurate, as registry values could be faked|
-||Loads CPU, as performing full Hardware Inventory scan, not possible to scan only for installed software|
-|Delta data upload support||
-
+|Delta data upload support|Loads CPU, as performing full Hardware Inventory scan, not possible to scan only for installed software|
 
 ## Software Inventory
 
 |Pros|Cons|
 |---|---|
-|More accurate results, as *.exe header description is more difficult to fake, like the registry key|Specific configuration required|
-||Slower in case of wrong setup|
+|More accurate results, as *.exe header description is more difficult to fake, instead of registry key|Specific configuration required|
+|Best for very specific and frequent Inventory Cycles|Slower in case of wrong setup|
 |Delta data upload support||
