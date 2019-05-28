@@ -1,6 +1,6 @@
 Let's suppose that we need to have refreshed data about some critical for your enterprise software daily. How is it possible to achieve?
 
-Know and suggested solutions around the internet is to schedule daily Hardware Inventory cycle and disable Software Inventory as according to them it's useless. I'm not agree and in this tutorial I try to explain why.
+Known and normally suggested solutions around the internet propose to schedule daily Hardware Inventory cycle and disable Software Inventory, as according to them it's useless. I'm not agree and in this tutorial I try to explain why.
 
 # Hardware Inventory approach
 Hardware Inventory scanning system registry to retrieve installed software
@@ -15,7 +15,7 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
 HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall
 ```
 
-and places data into following views
+and places data into following views:
 
 |SQL View|Description|
 |---|---|
@@ -25,9 +25,7 @@ and places data into following views
 # Software Inventory approach
 Software inventory works slightly different - it just scans all files on client computer, scan could be performed into specific location or whole machine.
 
->>>
-Use always specific location, to avoid all drives scan, this will impact client performance and yes it's useless if we want to perform scans daily.
->>>
+It's necessary to be careful, as wrong setup will slowdown client machine and jam your network traffic.
 
 Scan results will be possible to retrieve into these SQL views:
 
@@ -35,6 +33,9 @@ Scan results will be possible to retrieve into these SQL views:
 |---|---|
 |v_GS_SoftwareProduct|View containing collected software taken from *.exe files headers|
 
+
+
+# Proposed Software Inventory setup
 ![File Filters](images/2019-05-28_105115.png)
 
 Let's suppose that we are interested to track Google Chrome. Into `Default Client Settings` on server set Software Inventory in following way:
