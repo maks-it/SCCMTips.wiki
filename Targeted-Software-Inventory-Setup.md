@@ -83,6 +83,7 @@ SELECT
   WHERE [ProductName] = 'Google Chrome'
 ```
 Result will be like this:
+
 ![Basic query result](2019-05-28_105602.png)
 
 **Reverse engineered view + host names detail**
@@ -99,10 +100,9 @@ SELECT DISTINCT
   INNER JOIN v_R_System AS rv ON si.ClientId = rv.ResourceID
   WHERE sp.ProductName like 'Google%Chrome'
 ```
-
 Result will be like this:
-![Advanced query result](2019-05-28_110632.png)
 
+![Advanced query result](2019-05-28_110632.png)
 
 # Pros & Cons of both methods
 
@@ -112,6 +112,7 @@ Result will be like this:
 |---|---|
 |Fast, as scans registry keys|Less accurate, as registry values could be faked|
 ||Loads CPU, as performing full Hardware Inventory scan, not possible to scan only for installed software|
+|Delta data upload support||
 
 
 ## Software Inventory
@@ -120,3 +121,4 @@ Result will be like this:
 |---|---|
 |More accurate results, as *.exe header description is more difficult to fake, like the registry key|Specific configuration required|
 ||Slower in case of wrong setup|
+|Delta data upload support||
