@@ -84,7 +84,7 @@ SELECT
 ```
 Result will be like this:
 
-![Basic query result](2019-05-28_105602.png)
+![Basic query result](images/2019-05-28_105602.png)
 
 **Reverse engineered view + host names detail**
 
@@ -102,7 +102,7 @@ SELECT DISTINCT
 ```
 Result will be like this:
 
-![Advanced query result](2019-05-28_110632.png)
+![Advanced query result](images/2019-05-28_110632.png)
 
 # Pros & Cons of both methods
 
