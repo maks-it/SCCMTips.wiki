@@ -31,14 +31,14 @@ Scan results will be possible to retrieve into these SQL views:
 
 |SQL View|Description|
 |---|---|
-|v_GS_SoftwareProduct|View containing collected software taken from *.exe files headers|
+|v_GS_SoftwareFile|View containing collected files|
+|v_GS_SoftwareProduct|View containing collected software taken from *.* files headers|
+|v_GS_SoftwareUsageData|Data about files usage by users|
 
+# Proposed Targeted Software Inventory setup
+Let's suppose that we are interested to track Google Chrome daily. Into `Default Client Settings` on server set Software Inventory in following way:
 
-
-# Proposed Software Inventory setup
-![File Filters](images/2019-05-28_105115.png)
-
-Let's suppose that we are interested to track Google Chrome. Into `Default Client Settings` on server set Software Inventory in following way:
+![File Filters](images/2019-05-28_103145.png)
 
 * Inventory reporting detail - Product Only
 
@@ -46,7 +46,7 @@ This setting will reduce the network traffic during data transfer to the SCCM Se
 
 * Inventory these file types - *.exe
 
-Create two *.exe filters and limit scan to the google chrome installation paths.
+Create two *.exe filters and limit scan to the google chrome installation paths. This will reduce the load on client machine.
 
 ![File Filters](images/2019-05-28_103252.png)
 
