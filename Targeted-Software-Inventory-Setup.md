@@ -35,6 +35,8 @@ Scan results will be possible to retrieve into these SQL views:
 |---|---|
 |v_GS_SoftwareProduct|View containing collected software taken from *.exe files headers|
 
+![File Filters](images/2019-05-28_105115.png)
+
 Let's suppose that we are interested to track Google Chrome. Into `Default Client Settings` on server set Software Inventory in following way:
 
 * Inventory reporting detail - Product Only
@@ -45,7 +47,8 @@ This setting will reduce the network traffic during data transfer to the SCCM Se
 
 Create two *.exe filters and limit scan to the google chrome installation paths.
 
-![Test](images/2019-05-28_103252.png)
+![File Filters](images/2019-05-28_103252.png)
+
 As we are interested only about installed products, we set the filter to *.exe only files.
 Normally chrome default installation paths are:
 
@@ -58,7 +61,7 @@ on 32 bit OS
 C:\Program Files\Google\Chrome
 ```
 
-![Test](images/2019-05-28_103406.png)
+![Scan Paths](images/2019-05-28_103406.png)
 
 * Configure the display names for manufacturer or product - Not really necessary but could help to make order into your resulting view
 
