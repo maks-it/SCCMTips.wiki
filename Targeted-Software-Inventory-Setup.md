@@ -104,6 +104,19 @@ Result will be like this:
 
 ![Advanced query result](images/2019-05-28_110632.png)
 
+**Query to overview installed chrome versions**
+```
+SELECT DISTINCT
+     COUNT(sp.ProductVersion),
+	 sp.ProductVersion
+  FROM SoftwareProductMap AS sp
+  INNER JOIN SoftwareInventory AS si ON sp.OldProductId = si.ProductId
+  INNER JOIN v_R_System AS rv ON si.ClientId = rv.ResourceID
+  WHERE sp.ProductName like 'Google%Chrome'
+  GROUP BY sp.ProductVersion
+```
+Result will be like this:
+
 # Pros & Cons of both methods
 Each method is valid, depends of your requirements and circumstances. Let's see Pros & Cons according to my personal opinion.
 
