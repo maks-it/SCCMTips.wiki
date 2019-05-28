@@ -1,1 +1,3 @@
-Welcome to the SCCMTips wiki!
+# SCCM Tips Maks-IT.com wiki
+
+Welcome stranger!

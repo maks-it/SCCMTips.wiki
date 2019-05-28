@@ -1,16 +1,12 @@
 # Intro
 
-Many years ago, I published a blog post to help folks track down issues involving Hardware Inventory. By accident, while helping someone troubleshoot ConfigMgr hardware inventory issues, I noticed that a step was missing. In 99% of cases, no one would need or notice this step, but since I realized it was missing I decided to update my post.
-
-From now on this guide should help pinpoint any (I hope) issues within the inventory flow from PC to Configuration Manager (ConfigMgr) database. There are three sections: Phase 1 – Client PC, Phase 2 – MP Server, and Phase 3 – Site Server.
-
-All screenshots are from a System Center 2012 Configuration Manager (CM12) client and site server; the site server is running Windows 2012 R2. However, the steps that I perform ARE applicable to all versions of ConfigMgr from the latest release down through SMS 2.0! The only difference you may encounter is that some of the file locations are changed between versions.
+These steps that are applicable to all versions of ConfigMgr. The only difference you may encounter is that some of the file locations are changed between versions.
 
 ## How to Troubleshoot ConfigMgr Inventory Issues
 
 ### Phase 1 – Client PC
 
-When troubleshooting a client PC, the inventoryagent.log will never say that it is doing a hardware inventory cycle, software inventory cycle, etc. It will only list the Globally Unique Identifier (GUID) that is used for that action. This table provides you with those details to translate the GUID to the inventory action.
+When troubleshooting a client PC, the InventoryAgent.log will never say that it is doing a Hardware Inventory Cycle, Software Inventory Cycle, etc. It will only list the Globally Unique Identifier (GUID) that is used for that action. This table provides you with those details to translate the GUID to the inventory action.
 
 |Num|GUID|Description|
 |---|---|---|
@@ -19,9 +15,9 @@ When troubleshooting a client PC, the inventoryagent.log will never say that it 
 |3|{00000000-0000-0000-0000-000000000003}|Discovery Inventory - (ConfigMgr Control Panel Applet - Discovery Data |Collection Cycle)
 |4|{00000000-0000-0000-0000-000000000010}|File Collection - (ConfigMgr Control Panel Applet - File Collection Cycle)|
 
-In my example, I will use hardware inventory, but if you need to troubleshoot any of the other inventory types the process is exactly the same.
+In this example is shown Hardware Inventory, but if you need to troubleshoot any of the other inventory types the process is exactly the same.
 
-Simply replace the hardware inventory GUID with the appropriate GUID ID.
+Simply replace the Hardware Inventory GUID with the appropriate GUID ID.
 
 Open the Control Panel and select the ConfigMgr applet.
 
