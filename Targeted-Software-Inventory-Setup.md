@@ -2,10 +2,49 @@ Let's suppose that we need to have refreshed data about some critical for your e
 
 Know and suggested solutions around the internet is to schedule daily Hardware Inventory cycle and disable Software Inventory as according to them it's useless. I'm not agree and in this tutorial I try to explain why.
 
+# Hardware Inventory approach
+Hardware Inventory scanning system registry to retrieve installed software
+
+64 bit software on 64 bit OS, or 32 bit software on 32 bit OS
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
+```
+
+32 bit software on 64 bit OS
+```
+HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall
+```
+
+and places data into following views
+
+|SQL View|Description|
+|---|---|
+|v_GS_ADD_REMOVE_PROGRAMS| details about 32-bit Add/Remove Programs data for computers.|
+|v_GS_ADD_REMOVE_PROGRAMS_64|Provides details about 64-bit Add/Remove Programs data for computers.|
+
+# Software Inventory approach
+Software inventory works slightly different - it just scans all files on client computer, scan could be performed into specific location or whole machine.
+
+>>>
+Use always specific location, to avoid all drives scan, this will impact client performance and yes it's useless if we want to perform scans daily.
+>>>
+
+Scan results will be possible to retrieve into these SQL views:
 
 |SQL View|Description|
 |---|---|
 |v_GS_SoftwareProduct|View containing collected software taken from *.exe files headers|
+
+
+Let's suppose that we are interested to track Google Chrome. Into `Default Client Settings` on server set Software Inventory in following way:
+
+* Inventory reporting detail - Product Only
+* Inventory these file types - *.exe
+* Configure the display names for manufacturer or product - Not really necessary but could help to make order into your resulting view
+
+
+
+
 
 
 ```
@@ -35,4 +74,19 @@ SELECT DISTINCT
 ```
 
 
+# Pros & Cons of both methods
 
+## Hardware Inventory
+
+|Pros|Cons|
+|---|---|
+|Fast, as scans registry keys|Less accurate, as registry values could be faked|
+||Loads CPU, as performing full Hardware Inventory scan, not possible to scan only for installed software|
+
+
+## Software Inventory
+
+|Pros|Cons|
+|---|---|
+|More accurate results, as *.exe header description is more difficult to fake, like the registry key|Specific configuration required|
+||Slower in case of wrong setup|
