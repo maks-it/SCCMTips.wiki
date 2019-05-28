@@ -1,3 +1,5 @@
+# Intro
+
 Learn how ConfigMgr stores its inventory data and how to find that information. Also get familiar with SQL Server Management Studio, the query writing tool.
 
 In this chapter
@@ -11,7 +13,7 @@ Before discussing how to write reports, let’s take a few steps back and consid
 
 As you may know, ConfigMgr collects a large amount of data out-of-the-box. Understanding how data is collected and stored within the site database can help you produce SQL Server Reporting Services (SSRS) reports that expose this raw data. This chapter discusses the major ConfigMgr data classes and how those classes are used, and it outlines some sample SQL views and queries. It also introduces you to the SQL Server Management Studio tool.
 
-# Using Data Classes and SQL Views
+## Using Data Classes and SQL Views
 
 Many SQL database administrators (DBAs) prefer to use SQL tables rather than views. The question arises: Is it better to use a SQL table or a SQL view for queries in ConfigMgr reporting? The short answer is that Microsoft only supports using SQL views to access ConfigMgr data. Here’s a longer answer:
 
@@ -23,11 +25,12 @@ While this chapter provides examples of SQL views, it is impractical to cover al
 
 * ConfigMgr: At this writing, ConfigMgr 1511 had recently been released, and as such, no official SQL schema had yet been released.
 
-* ConfigMgr 2012: The ConfigMgr 2012 SQL schema can be referenced at http://technet.microsoft.com/en-us/library/dn581954.aspx.
+* ConfigMgr 2012: The ConfigMgr 2012 SQL schema can be referenced at [http://technet.microsoft.com/en-us/library/dn581954.aspx](http://technet.microsoft.com/en-us/library/dn581954.aspx).
 
-* ConfigMgr 2007: Information on the ConfigMgr 2007 SQL schema is available at http://technet.microsoft.com/en-us/library/dd334611.aspx.
+* ConfigMgr 2007: Information on the ConfigMgr 2007 SQL schema is available at [http://technet.microsoft.com/en-us/library/dd334611.aspx](http://technet.microsoft.com/en-us/library/dd334611.aspx).
 
-# Using Discovery Classes
+## Using Discovery Classes
+
 Discovery data generally comes from the following ConfigMgr discovery options:
 
 * Active Directory System Discovery
@@ -41,6 +44,7 @@ Discovery data generally comes from the following ConfigMgr discovery options:
 You can enable and configure these discovery options for your environment in your ConfigMgr site. ConfigMgr discovery then begins gathering data based on your configurations—for example, gathering all systems from a specific Active Directory organization unit (OU) or domain. As a general rule, the SQL view for each of the discovery options starts with either v_R_* or v_RA_*. Table 3.1 lists the commonly used SQL views related to discovery classes.
 
 ### TABLE 3.1 Discovery Data Views
+
 SQL View|Description
 |---|---|
 |v_R_System|Lists all systems discovered by ConfigMgr.|
@@ -54,7 +58,8 @@ To increase the reliability of the data captured by ConfigMgr, you can change th
 
 The query shown in Listing 3.1 lists all computers and their last discovery times for heartbeat discovery. Figure 3.1 shows the results of Listing 3.1.
 
-03fig01_alt.jpg
+![03fig01_alt](images/7072e2b0487344f48f15aa86873bb400/03fig01_alt.jpg)
+
 FIGURE 3.1 Discovery data sample results.
 
 NOTE: SQL Source Files for the Listings in this Chapter
@@ -63,7 +68,8 @@ The SQL queries included in this chapter are available as online content. See Ap
 >>>
 
 ### LISTING 3.1 Discovery Data Sample Query
-```
+
+``` sql
 SELECT
   RV.Netbios_Name0 as 'Pc Name',
   RV.User_Name0 as 'User Name',
@@ -77,7 +83,8 @@ ORDER BY
   RV.Netbios_Name0
 ```
 
-# Using Hardware Inventory Classes
+## Using Hardware Inventory Classes
+
 As the title of this section implies, data within the hardware inventory classes is obtained from hardware inventory. However, hardware inventory covers additional data, including all the data collected from Windows Management Instrumentation (WMI), the Windows Registry, and the actual hardware details for each ConfigMgr client. These inventory classes will be the main source of data for most of your reports. While it may seem counterintuitive, almost every query uses data from hardware classes.
 
 These inventory classes also maintain history data that you can use in your reports. None of the other inventory classes maintain history data. As a general rule, there are two SQL view name identifiers for these items:
@@ -89,6 +96,7 @@ These inventory classes also maintain history data that you can use in your repo
 Table 3.2 and Table 3.3 list hardware inventory data views.
 
 ### TABLE 3.2 Current Hardware Inventory Data Views
+
 |SQL View|Description|
 |---|---|
 |v_GS_COMPUTER_SYSTEM|Lists basic details about a computer, such as ­manufacturer, model, and user name.|
@@ -97,6 +105,7 @@ Table 3.2 and Table 3.3 list hardware inventory data views.
 |v_GS_ADD_REMOVE_PROGRAMS_64|Provides details about 64-bit Add/Remove Programs data for computers.|
 
 ### TABLE 3.3 History Hardware Inventory Data Views
+
 |SQL View|Description|
 |---|---|
 |v_HS_COMPUTER_SYSTEM|Provides history data for the basic details of a computer.|
@@ -117,11 +126,13 @@ However, the value to an organization of having the most up-to-date inventory in
 
 The query in Listing 3.2 lists all computers that have the software product Warranty Information Reporting v3 installed. To find a different software title, replace Warranty Information Reporting v3 with the software title for which you are looking. Figure 3.2 shows the results of Listing 3.2.
 
-03fig02_alt.jpg
+![03fig02_alt](images/7072e2b0487344f48f15aa86873bb400/03fig02_alt.jpg)
+
 FIGURE 3.2 Hardware inventory sample results.
 
 ### LISTING 3.2 Hardware Inventory Sample Query
-```
+
+``` sql
 SELECT
   RV.Netbios_Name0 as 'Pc Name',
   RV.User_Name0 as 'User Name',
@@ -139,11 +150,13 @@ ORDER BY
 
 Listing 3.3 shows a query that lists all computers where the hard drive size has changed from a previous inventory cycle. This query is a good example of how you can use the history SQL views and current hardware inventory views together in a single query. Figure 3.3 shows the results of Listing 3.3.
 
-03fig03_alt.jpg
+![03fig03_alt](images/7072e2b0487344f48f15aa86873bb400/03fig03_alt.jpg)
+
 FIGURE 3.3 Hardware inventory history sample results.
 
 ### LISTING 3.3 Hardware Inventory History Sample Query
-```
+
+``` sql
 SELECT DISTINCT
   RV.Netbios_Name0 as 'Pc Name',
   RV.User_Domain0 as 'User Name',
@@ -158,11 +171,12 @@ WHERE
   GD.Size0 <> HD.Size0 and GD.DeviceID0 = HD.DeviceID0
 ```
 
-# Using Software Inventory Classes
+## Using Software Inventory Classes
 
 Data from software inventory classes comes from the software inventory action run by the ConfigMgr client on computers, which runs every seven days by default. This inventory gathers details from individual files. In the ConfigMgr software inventory settings, you define which file types will be inventoried (for example, *.exe from all hard drives). ConfigMgr stores details from the files inventoried, such as file name, version, size, path to the file, modified date, and so on. Table 3.4 lists the software inventory data views.
 
 ### TABLE 3.4 Current Software Inventory Data Views
+
 |SQL View|Description|
 |---|---|
 |v_GS_LastSoftwareScan|Provides status details about the last software scan cycle.|
@@ -175,11 +189,13 @@ Try to avoid using the software inventory classes. You might think that based on
 
 The query in Listing 3.4 provides a count of Internet Explorer versions. Figure 3.4 shows the results of Listing 3.4.
 
-03fig04.jpg
+![03fig04](images/7072e2b0487344f48f15aa86873bb400/03fig04.jpg)
+
 FIGURE 3.4 Software inventory sample results.
 
 ### LISTING 3.4 Software Inventory Sample Query
-```
+
+``` sql
 SELECT
   SF.FileName,
   replace(left(SF.FileVersion,2), '.','') as 'IE Version',
@@ -202,10 +218,12 @@ TIP: Changing the Software Inventory Cycle
 The authors recommend turning off the software inventory cycle due to its overhead. However, if you keep it on, change it from 7 days (default) to run every 14 to 21 days in order to improve performance.
 >>>
 
-# Using Software Update Inventory Classes
+## Using Software Update Inventory Classes
+
 Software update reports are among the hardest reports to write. Writing a single software update SSRS report could take from four hours to multiple weeks. The complexity of using these views is due to the way the data is stored in ConfigMgr. The data spans multiple views that are required to be joined before the information is useful to the report reader. The primary views for software updates are listed in Table 3.5.
 
 ### TABLE 3.5 Software Update Data Views
+
 |SQL View|Description|
 |---|---|
 |v_UpdateComplianceStatus|Provides compliance status details for each PC’s software update.|
@@ -213,11 +231,13 @@ Software update reports are among the hardest reports to write. Writing a single
 
 Listing 3.5 shows a query that provides a count of all missing software updates for each computer in the All Systems collection in ConfigMgr. Figure 3.5 shows the results of this query.
 
-03fig05_alt.jpg
+![03fig05_alt](images/7072e2b0487344f48f15aa86873bb400/03fig05_alt.jpg)
+
 FIGURE 3.5 Software update sample results.
 
 ### LISTING 3.5 Software Update Sample Query
-```
+
+``` sql
 SELECT DISTINCT
  CS.Name0,
  CS.UserName0,
@@ -254,10 +274,12 @@ ORDER BY
  CS.UserName0
 ```
 
-# Using Software Metering Inventory Classes
+## Using Software Metering Inventory Classes
+
 Data collected during the software metering inventory cycle is based on the software metering rules you create in ConfigMgr. As such, until at least one rule is created, no data appears within these SQL views. Table 3.6 lists the software metering data views.
 
 ### TABLE 3.6 Software Metering Data Views
+
 |SQL View|Description|
 |---|---|
 |v_MeterData|Lists all gathered software metering data.|
@@ -265,11 +287,13 @@ Data collected during the software metering inventory cycle is based on the soft
 
 The query shown in Listing 3.6 displays the start and stop times for all software metering data beginning with a specific date, in this case February 16, 2013. Figure 3.6 displays an example of the results from executing this query.
 
-03fig06_alt.jpg
+![03fig06_alt](images/7072e2b0487344f48f15aa86873bb400/03fig06_alt.jpg)
+
 FIGURE 3.6 Software metering sample results.
 
 ### LISTING 3.6 Software Metering Sample Query
-```
+
+``` sql
 SELECT
   RV.Netbios_Name0,
   MRIB.ProductName,
@@ -290,10 +314,12 @@ The authors recommend creating software metering rules for any software that has
 It is not necessary or ideal to create software metering rules for products installed on every computer in your environment, such as Microsoft Word, due to the amount of overhead and data collected by the software metering Inventory.
 >>>
 
-# Using Status Message Classes
+## Using Status Message Classes
+
 Although status messages are not gathered from inventory classes, they contain the details and results of ConfigMgr client actions. For example, when a deployment is sent to a ConfigMgr client, it sends a status message back the ConfigMgr server, saying that it has received the deployment notice. When the ConfigMgr client starts to download an application, the client sends a status message indicating that the download has started. Table 3.7 lists the status message data views.
 
 ### TABLE 3.7 Status Message Data Views
+
 |SQL View|Description|
 |---|---|
 |v_StatusMessage|Provides status messages. This view is generally used in conjunction with v_StatMsgAttributes and|
@@ -303,7 +329,8 @@ Although status messages are not gathered from inventory classes, they contain t
 
 The query shown in Listing 3.7 returns the last ConfigMgr backup for each site server. Notice that the stat.MessageID is 5035. Figure 3.7 shows the results of this query.
 
-03fig07.jpg
+![03fig07](images/7072e2b0487344f48f15aa86873bb400/03fig07.jpg)
+
 FIGURE 3.7 Status message sample results.
 
 ### LISTING 3.7 Status Message Sample Query
@@ -320,10 +347,12 @@ GROUP BY
     stat.MachineName
 ```
 
-# Using State Messages
+## Using State Messages
+
 Specific components of ConfigMgr clients use state messages to report details of a specific event, such as software updates, client health, and configuration items. State messages are broken into topic types, which identify the client component, and the StateID, which identifies a specific status for the component. Each topic type contains multiple state IDs. The v_StateName SQL view maps topic types and their respective state IDs to a descriptive state name. Popular views that use state messages are identified in Table 3.8.
 
 ### TABLE 3.8 State Message Views
+
 |SQL View|Description|
 |---|---|
 |v_StateName|Maps topic types and their state IDs to descriptive names.|
@@ -333,11 +362,13 @@ Specific components of ConfigMgr clients use state messages to report details of
 
 The query shown in Listing 3.8 returns the last enforcement message for software updates scanned by the system named GJ5. Sample results from this query are shown in Figure 3.8.
 
-03fig08_alt.jpg
+![03fig08_alt](images/7072e2b0487344f48f15aa86873bb400/03fig08_alt.jpg)
+
 FIGURE 3.8 Software update state message sample results.
 
 ### LISTING 3.8 Software Update State Message Sample Query
-```
+
+``` sql
 SELECT
   sys.Name0,
   UI.ArticleID,
@@ -359,24 +390,28 @@ ORDER BY
 
 TIP: State Messages
 >>>
-Refer to https://technet.microsoft.com/en-us/library/bb932203.aspx for a list of topic types and their state messages reported by ConfigMgr clients. Note that although the link is for ConfigMgr 2007, the information also applies to later versions of ConfigMgr.
+Refer to [https://technet.microsoft.com/en-us/library/bb932203.aspx](https://technet.microsoft.com/en-us/library/bb932203.aspx) for a list of topic types and their state messages reported by ConfigMgr clients. Note that although the link is for ConfigMgr 2007, the information also applies to later versions of ConfigMgr.
 >>>
 
-# Using Collection Data Classes
+## Using Collection Data Classes
+
 There are several SQL views for collection classes—one for each collection within your environment. From an administrator’s perspective, however, there are only two SQL views you need to use, as shown in Table 3.9.
 
 ### TABLE 3.9 Collection Data Views
+
 |SQL View|Description|
 |v_Collection|Lists all collections and the CollectionID of each.|
 |v_FullCollectionMembership|Lists the membership of each collection (user account, computer, and security group).|
 
 Running the query in Listing 3.9 provides a list of all computer names within the All Systems collection. Sample results are shown in Figure 3.9.
 
-03fig09.jpg
+![03fig09](images/7072e2b0487344f48f15aa86873bb400/03fig09.jpg)
+
 FIGURE 3.9 Collection data sample results.
 
 LISTING 3.9 Collection Data Sample Query
-```
+
+``` sql
 SELECT
   RV.Netbios_Name0,
   RV.User_Name0
