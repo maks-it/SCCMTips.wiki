@@ -59,6 +59,8 @@ Create two *.exe filters and limit scan to the google chrome installation paths.
 
 ![Test](images/2019-05-28_103252.png)
 
+![Test](images/2019-05-28_103406.png)
+
 * Configure the display names for manufacturer or product - Not really necessary but could help to make order into your resulting view
 
 
