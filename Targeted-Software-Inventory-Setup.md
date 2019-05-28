@@ -65,7 +65,7 @@ C:\Program Files\Google\Chrome
 
 * Configure the display names for manufacturer or product - Not really necessary but could help to make order into your resulting view
 
-
+![Product DisplayName Config](images/2019-05-28_103604.png)
 
 ```
 SELECT
