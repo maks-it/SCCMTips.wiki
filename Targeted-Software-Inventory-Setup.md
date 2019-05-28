@@ -43,6 +43,9 @@ This setting will reduce the network traffic during data transfer to the SCCM Se
 
 * Inventory these file types - *.exe
 
+Create two *.exe filters and limit scan to the google chrome installation paths.
+
+![Test](images/2019-05-28_103252.png)
 As we are interested only about installed products, we set the filter to *.exe only files.
 Normally chrome default installation paths are:
 
@@ -54,10 +57,6 @@ on 32 bit OS
 ```
 C:\Program Files\Google\Chrome
 ```
-
-Create two *.exe filters and limit scan to the google chrome installation paths.
-
-![Test](images/2019-05-28_103252.png)
 
 ![Test](images/2019-05-28_103406.png)
 
