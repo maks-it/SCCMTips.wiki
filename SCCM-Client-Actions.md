@@ -1,4 +1,4 @@
-# Intro
+# SCCM Client Actions Table
 
 |Num|GUID|Description|
 |---|---|---|
