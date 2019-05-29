@@ -57,7 +57,7 @@ Now locate your MP client logs. These logs can be located in a few different pla
 
 Open the `MP_hinv.log`, and search for the computer name. The row where you find it is marked by red arrow. In the screenshot, you can see that the hardware inventory from my client was received by the MP and moved into MP outboxes. Make a note of the file name.
 
-![Phase-2-MP_hinvLog](images/4ebe9b97ecd94077a977847dfcbc3163/Phase-2-MP_hinvLog.png)
+![Phase-2-MP_hinvLog](images/4ebe9b97ecd94077a977847dfcbc3163/Phase-2-MP_hinvLog_0.png)
 
 At this point you know that you don’t have a problem with the MP.
 
