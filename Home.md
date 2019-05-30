@@ -2,7 +2,7 @@
 
 Hello Colleague!
 
-This repositroy was creted to store and accumulate code snippets and knowledge about SCCM, to help every system administrator in his everyday work.
+This repositroy was creted to store and accumulate code snippets and knowledge about SCCM, to help every system administrators in our everyday work.
 
 ## Summary
 
