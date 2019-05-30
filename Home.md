@@ -12,4 +12,6 @@ This repositroy was creted to store and accumulate code snippets and knowledge a
 
 [Troubleshoot ConfigMgr Inventory Issues](Troubleshoot-ConfigMgr-Inventory-Issues)
 
-[SCCM-Client-Actions](SCCM Client Actions)
+### Additional info
+
+[SCCM Client Actions](SCCM-Client-Actions)
