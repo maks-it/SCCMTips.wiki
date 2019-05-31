@@ -4,6 +4,8 @@ Hello Colleague!
 
 This repositroy was creted to store and accumulate code snippets and knowledge about SCCM, to help every system administrators in our everyday work.
 
+[Before you strt to read this wiki content](System-Administrator-vs-Developer.md)
+
 ## Summary
 
 [Understanding Configuration Manager Data](Understanding-Configuration-Manager-Data)
