@@ -1,6 +1,6 @@
 # Intro
 
-This tutorial describes the standardized flow of the creation and integration of the new application inside Configuration Manager.
+This tutorial describes the standardstandard application script installer creation and integration flow into Configuration Manager.
 
 ## Application namig
 
@@ -17,7 +17,7 @@ Where:
 * `Arch` - Operating system architecture added only if targeting particular operating system architecture - x86 or x64. If both it's not specified
 * `Version` - Application version
 * `Lang` - is the standard ISO ISO 639-1 language ID, in case of Multi language Application `MUI` should be used instead.
-* `AppVersion` - is 2 digits progressive number that starts from "01", used in case of new package release for the same application already released and deployed
+* `AppVersion` - is progressive number that starts, for example from "01". It's usefull in case you need to create antoter install application scenario
 
 >>>
 
@@ -38,15 +38,15 @@ Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
 └── Installers
 ```
 
-1. Create Application with the same name into SCCM and add PKG- prefix:
+### 1. Create Application with the same name into SCCM and add PKG- prefix
 
 ![2019-03-04_105552](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_105552.png)
 
-2. Select `Manually specify the application information`, then Next:
+### 2. Select `Manually specify the application information`, then Next
 
 ![2019-03-04_111518](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_111518.png)
 
-3. Fill all marked fields:
+### 3. Fill all marked fields
 
 ![2019-03-04_112144](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_112144.png)
 
@@ -58,7 +58,7 @@ Publisher: Full publisher name
 Software version: Full software version
 >>>
 
-4. Fill all marked fields:
+### 4. Fill all marked fields
 
 ![2019-03-04_112501](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_112501.png)
 
@@ -68,27 +68,27 @@ Selected language: Always English (default)
 Localized application name: Corresponds to the Package name - Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
 >>>
 
-5. Bypass deployment creation for the moment:
+### 5. Bypass deployment creation for the moment
 
 ![2019-03-04_112605](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_112605.png)
 
-6. Check the summary, then Next:
+### 6. Check the summary, then Next
 
 ![2019-03-04_112620](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_112620.png)
 
-7. Check completion, then Next:
+### 7. Check completion, then Next
 
 ![2019-03-04_113009](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_113009.png)
 
-### Create SCCM Deployment by finding newly created application, right click, then Properties:
+## Create SCCM Deployment by finding newly created application, right click, then Properties
 
 ![2019-03-04_130912](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_130912.png)
 
-1. Find tab `Deployment Types` and Add new deployment:
+### 1. Find tab `Deployment Types` and Add new deployment
 
 ![2019-03-04_114739](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_114739.png)
 
-2. Select `Manually specify the deployment type information`, then fill all marked fields:
+### 2. Select `Manually specify the deployment type information`, then fill all marked fields
 
 ![2019-03-04_114934](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_114934.png)
 
@@ -96,7 +96,7 @@ Localized application name: Corresponds to the Package name - Manufacturer_AppNa
 Type: Script Installer
 >>>
 
-3. Fill all marked fields:
+### 3. Fill all marked fields
 
 ![2019-03-04_115109](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_115109.png)
 
@@ -104,12 +104,10 @@ Type: Script Installer
 Name: Install-Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
 >>>
 
-4. Fill all marked fields:
-
 ![2019-03-04_115449](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_115449.png)
 
 >>>
-Content location: 
+Content location
 
 Installation program: "SilentRun.exe" -FileName Install.cmd -Timeout 180 -Silent
 
@@ -118,17 +116,15 @@ Uninstall program: "SilentRun.exe" -FileName Uninstall.cmd -Timeout 180 -Silent
 P.S. adjust -Timeout according your needs
 >>>
 
-5. Set `Software detection script`:
+### 5. Set `Software detection script`
 
 ![2019-03-04_115707](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_115707.png)
 
-6. Specify PowerShell:
+### 6. Specify PowerShell
 
 ![2019-03-04_115735](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_115735.png)
 
-
-
-8. Setup for installers without user interaction. Fill all marked fields:
+### 8. Setup for installers without user interaction. Fill all marked fields
 
 ![2019-03-04_123955](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_123955.png)
 
@@ -142,7 +138,7 @@ Installation program visibility: Normal (as SilentRun.exe duing the trick to hid
 Maximum allowed run time (minutes): Should be 10/20 minutes more than -Timout set for SilentRun.exe
 >>>
 
-9. Setup for installers with user interaction. Fill all marked fields:
+### 9. Setup for installers with user interaction. Fill all marked fields
 
 ![2019-03-04_124035](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_124035.png)
 
@@ -153,24 +149,24 @@ Logon requirement: Only when user is logged on
 
 Installation program visibility: Normal (as SilentRun.exe duing the trick to hide thread)
 
-Allow users to view and interact with the program installation: Should be checked 
+Allow users to view and interact with the program installation: Should be checked.
 
 Maximum allowed run time (minutes): Should be 10/20 minutes more than -Timout set for SilentRun.exe
 >>>
 
-10. Set additional requirements if needed:
+### 10. Set additional requirements if needed
 
 ![2019-03-04_124125](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_124125.png)
 
-11. Set dependencies if needed:
+### 11. Set dependencies if needed
 
 ![2019-03-04_124152](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_124152.png)
 
-12. Check the summary, then Next:
+### 12. Check the summary, then Next
 
 ![2019-03-04_124223](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_124223.png)
 
-13. Check completion, then Next:
+### 13. Check completion, then Next
 
 ![2019-03-04_124330](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_124330.png)
 
@@ -188,11 +184,11 @@ Maximum allowed run time (minutes): Should be 10/20 minutes more than -Timout se
 
 ![2019-03-04_160402](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_160402.png)
 
-### Deploy Package
+## Deploy Package
 
-1. Create collection limited to few testing machines into the following path:
+### 1. Create collection limited to few testing machines into the following path
 
-```
+``` cmd
 Device Collections
 ├── ...
 ├── Packaging
@@ -225,7 +221,7 @@ Name: PKG-Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum-MMddyyyy
 
 ![2019-03-04_164943](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_164943.png)
 
-2. Now proceed to deployment
+### 2. Now proceed to deployment
 
 ![2019-03-04_172209](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_172209.png)
 ![2019-03-04_172512](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_172512.png)
@@ -238,28 +234,25 @@ Name: PKG-Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum-MMddyyyy
 ![2019-03-04_173046](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_173046.png)
 ![2019-03-04_173156](images/c742ff62f9d64eadbe7eb20915e5620a/2019-03-04_173156.png)
 
+## Package integration into SCCM Production environment
 
-## Package integration into SCCM Production environment.
-Is the same like *Package Integration into SCCM Testinge environment*, except the package is placed into different Packaging Repository:
->>>
+Is the same like *Package Integration into SCCM Testinge environment*, except the package is placed into different Packaging Repository, and application is placed into the root instead of the Packaging folder:
 
->>>
-
-and application is placed into the root instead of the Packaging folder
-```
+``` cmd
 Application Management
 ├── Applications
 └── ...
 ```
 
-# PackagingTool Self Integration
+## PackagingTool Self Integration
 
 Packaging tool has capabilities to self integrate into SCCM environment.
 
-## Package self integration into SCCM Testing environment.
+## Package self integration into SCCM Testing environment
 
 You can also use `SCCMIntegration_Testing.cmd` to self integrate the package:
-```
+
+``` cmd
 Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
 ├── ...
 ├── FactoryTools
@@ -270,17 +263,20 @@ Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
 ```
 
 >>>
+
 SCCMIntegration_Testing.cmd
-```
+
+``` cmd
 powershell.exe -ExecutionPolicy Bypass -File "%~dp0..\Scripts\StartScript.ps1" -SCCMFactory -Testing
 pause
 ```
 >>>
 
-## Package self integration into SCCM Production environment.
+## Package self integration into SCCM Production environment
 
 You can also use `SCCMIntegration_Production.cmd` to self integrate the package:
-```
+
+``` cmd
 Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
 ├── ...
 ├── FactoryTools
@@ -291,12 +287,9 @@ Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
 
 >>>
 SCCMIntegration_Production.cmd
-```
+
+``` cmd
 powershell.exe -ExecutionPolicy Bypass -File "%~dp0..\Scripts\StartScript.ps1" -SCCMFactory -Production
 pause
 ```
 >>>
-
-
-
-
