@@ -1,19 +1,36 @@
-# Packaging Flow
+# Intro
 
-This document describes the standardized flow of the creation and integration of the new package inside SCCM Server.
+This tutorial describes the standardized flow of the creation and integration of the new application inside Configuration Manager.
 
+## Application namig
+
+To be able to identify easelly your package inside Configuration Manager I propose to adapt following naming convention:
+
+>>>
+Manufacturer_Name_Version_(OS)_(Arch)_Lang_AppVersion
+
+Where:
+
+* `Manufacturer` -  Name: Microsoft, Google, SAP…
+* `Name` - Name: Teams, Office, Chrome…
+* `OS` - Operating System name added only if targeting particular operating system. Example: W7, W10... If any, it's not specified.
+* `Arch` - Operating system architecture added only if targeting particular operating system architecture - x86 or x64. If both it's not specified
+* `Version` - Application version
+* `Lang` - is the standard ISO ISO 639-1 language ID, in case of Multi language Application `MUI` should be used instead.
+* `AppVersion` - is 2 digits progressive number that starts from "01", used in case of new package release for the same application already released and deployed
+
+>>>
 
 ## Packaging Phase
+
 In the beginning of "Packaging Phase":
+
 1. Copy all requested package folder to the development machine
 2. Rename the folder according the packaging naming convention:
-
-
-
 3. Create `Installers` directory and place all available binaries or source files inside
 4. Create `Configs` directory and place all configuration and license files
 
-```
+``` cmd
 After that step you will have the following folder structure:
 
 Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
