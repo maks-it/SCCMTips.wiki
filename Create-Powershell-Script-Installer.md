@@ -34,7 +34,11 @@ Resulting folder structure:
 └── Uninstall.cmd
 ```
 
-`Install.cmd` will be in charge to install application silently, but in the way to allow user to interract with installation process, thought popup window or something else, while `Install.cmd` will be in charge to install your application without interracting with user. `Uninstall.cmd` is just silent uninstall without interracting with user.
+**Where:**
+
+* `Install.cmd` - will be in charge to install application silently, but in the way to allow user to interract with installation process, thought popup window or something else.
+* `Install.cmd` - will be in charge to install your application without interracting with user.
+* `Uninstall.cmd` - is just silent uninstall without interracting with user.
 
 ### 1. Create Application with the same name into SCCM and add PKG- prefix
 
