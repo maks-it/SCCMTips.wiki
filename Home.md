@@ -2,9 +2,9 @@
 
 Hello Colleague!
 
-This repositroy was creted to store and accumulate code snippets and knowledge about SCCM, to help every system administrators and developers in our everyday work.
+This repositroy was creted to store and accumulate code snippets and knowledge about SCCM, to help every system administrator or developer in ours everyday work.
 
-[Read it before you start!](System-Administrator-vs-Developer.md)
+[Read it before you start!](System-Administrator-vs-Developer) :laughing:
 
 ## Summary
 

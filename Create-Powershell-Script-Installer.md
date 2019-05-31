@@ -4,39 +4,37 @@ This tutorial describes the standardstandard application script installer creati
 
 ## Application namig
 
-To be able to identify easelly your package inside Configuration Manager I propose to adapt following naming convention:
+To be able to identify easelly your package inside Configuration Manager I propose to adapt following naming convention, which is pretty standard:
 
->>>
-Manufacturer_Name_Version_(OS)_(Arch)_Lang_AppVersion
+`Manufacturer`_`Name`_`Version`_(`OperatingSystem`)_(`Architecture`)_`Lang`_`AppVersion`
 
-Where:
+**Where:**
 
 * `Manufacturer` -  Name: Microsoft, Google, SAP…
 * `Name` - Name: Teams, Office, Chrome…
-* `OS` - Operating System name added only if targeting particular operating system. Example: W7, W10... If any, it's not specified.
-* `Arch` - Operating system architecture added only if targeting particular operating system architecture - x86 or x64. If both it's not specified
+* `OS` - **Optional**. Operating System name, should added only if targeting particular operating system. Example: W7, W10...
+* `Arch` -  **Optional**. Operating system architecture added only if targeting particular operating system architecture - x86 or x64. If both it's not specified
 * `Version` - Application version
-* `Lang` - is the standard ISO ISO 639-1 language ID, in case of Multi language Application `MUI` should be used instead.
-* `AppVersion` - is progressive number that starts, for example from "01". It's usefull in case you need to create antoter install application scenario
+* `Lang` - is the standard [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language ID, in case of Multi language interface use `MUI` instead.
+* `AppVersion` - is the progressive number that starts, for example from "01". It's usefull in case you need to create antoter install app scenario
 
->>>
+## Let's start to create our Power Shell Edges Breaking Installer
 
-## Packaging Phase
+We begin to create our silent installer not into Configuration Manager, but on your workstation desktop!
 
-In the beginning of "Packaging Phase":
+Create the folder and name it according alredy described naming rule, in this directory create `Configs`, `Installers` and `Scripts` subfolders. Add also 3 batch files `Install.cmd`, `Uninstall.cmd` and `SInstall.cmd`,`SUninstall.cmd`.
 
-1. Copy all requested package folder to the development machine
-2. Rename the folder according the packaging naming convention:
-3. Create `Installers` directory and place all available binaries or source files inside
-4. Create `Configs` directory and place all configuration and license files
+Resulting folder structure:
 
 ``` cmd
-After that step you will have the following folder structure:
-
-Manufacturer_AppName_AppVersion_(OS)_(Arch)_Lang_PkgProgNum
+`Manufacturer`_`Name`_`Version`_(`OperatingSystem`)_(`Architecture`)_`Lang`_`AppVersion`
 ├── Configs
-└── Installers
+├── Installers
+├── Install.cmd
+└── Uninstall.cmd
 ```
+
+`Install.cmd` will be in charge to install application silently, but in the way to allow user to interract with installation process, thought popup window or something else, while `Install.cmd` will be in charge to install your application without interracting with user. `Uninstall.cmd` is just silent uninstall without interracting with user.
 
 ### 1. Create Application with the same name into SCCM and add PKG- prefix
 

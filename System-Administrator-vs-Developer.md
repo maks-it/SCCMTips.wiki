@@ -1,4 +1,4 @@
-# Which job is better, a system administrator or a software developer?
+# Opinions around the internet
 
 [Original post](https://www.quora.com/Which-job-is-better-a-system-administrator-or-a-software-developer)
 
