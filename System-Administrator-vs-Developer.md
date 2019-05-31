@@ -26,6 +26,6 @@ The former can lead to the latter. Ditto for QA. I find that SW Developers are m
 
 ## My personal opinion
 
-**So Yeah! be a developer!** Developer will always be capable to do what sysadmins doing, but vice versa not or very it will be very hard.
+**So Yeah! Be a developer!** Developer will always Be capable to do what sysadmins doing, but vice versa not or very it will be very hard.
 
 I'm software developer, also making development and performing system administration on System Center Configuration Manager and Active Directory. I had to work alongside with other sysadmins in one big multinational enterprise. I was really impressed by the incompetence of the certain ones. Now I'm sure that you can take anyone from the street and let him to be System Center Configuration Manager sysadmin...
