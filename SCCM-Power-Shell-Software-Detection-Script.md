@@ -1,0 +1,211 @@
+# Intro
+
+In this tutorial, I would like to explain how easelly is possible to create generic detection script to use with your Configuration Manager deployments. This scripts scans all System and Users Uninstall paths, generates all installed software table and allow you to search for your software by wildcards.
+
+## Script explanation
+
+This script contains several fundamental functions:
+
+``` powershell
+function Get-RegValues {
+    param (
+        [string]$RegPath
+    )
+
+    $result = New-Object System.Collections.ArrayList
+
+    $regKey = Get-Item -Path $RegPath -ErrorAction SilentlyContinue
+    foreach ($keyValueName in $regKey.GetValueNames()) {
+        $result.Add([pscustomobject]@{'Path'=$regKey.Name;'Name'=$keyValueName;'Data'=$regKey.GetValue($keyValueName);'Type'=$regKey.GetValueKind($keyValueName)}) | Out-Null
+    }
+
+    return $result
+}
+```
+
+This function allows you to get registry key values and contained data.
+
+Helper functions:
+
+``` powershell
+function New-UserObject {
+    param(
+       [string]$UserSID,
+       [string]$UserName
+    )
+
+    $obj = New-Object -TypeName psobject
+    Add-Member -InputObject $obj -Name "UserSID" -MemberType NoteProperty -Value $UserSID
+    Add-Member -InputObject $obj -Name "UserName" -MemberType NoteProperty -Value $UserName
+
+    return $obj
+}
+```
+
+``` powershell
+function New-WinRegPath {
+    param (
+        [string]$Scope,
+        [String]$RegPath
+    )
+
+    $obj = New-Object -TypeName psobject
+    Add-Member -InputObject $obj -Name "Scope" -MemberType NoteProperty -Value $Scope
+    Add-Member -InputObject $obj -Name "RegPath" -MemberType NoteProperty -Value $RegPath
+
+    return $obj
+}
+```
+
+``` powershell
+function New-InstalledItem {
+    param (
+        [string]$Scope,
+        [psobject []]$RegValues
+    )
+
+    $obj = New-Object -TypeName psobject
+    Add-Member -InputObject $obj -Name "Scope" -MemberType NoteProperty -Value $Scope
+    Add-Member -InputObject $obj -Name "RegValues" -MemberType NoteProperty -Value $RegValues
+
+    return $obj
+}
+```
+
+``` powershell
+function New-SWObject {
+    param(
+        [string]$DisplaName,
+        [string]$DisplayVersion
+        )
+
+    $obj = New-Object -TypeName psobject
+    Add-Member -InputObject $obj -Name "DispalyName" -MemberType NoteProperty -Value $DisplaName
+    Add-Member -InputObject $obj -Name "DisplayVersion" -MemberType NoteProperty -Value $DisplayVersion
+
+    return $obj
+}
+```
+
+Other derived functions:
+
+``` powershell
+function Get-UninstallKeys {
+    $result = New-Object System.Collections.ArrayList
+
+    $result.Add((New-WinRegPath -Scope "Machine" -RegPath "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")) | Out-Null
+    if ($env:PROCESSOR_ARCHITECTURE -eq 'AMD64') {
+        $result.Add((New-WinRegPath -Scope "Machine" -RegPath "HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall")) | Out-Null
+    }
+
+    foreach($regKey in Get-UsersFromHiveList) {
+        $regPath = "registry::HKEY_USERS\$($regKey.UserSID)\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+        if (Get-Item -Path $regPath -ErrorAction SilentlyContinue) {
+            $result.Add((New-WinRegPath -Scope $regKey.UserName -RegPath $regPath )) | Out-Null
+        }
+    }
+
+    return $result
+}
+```
+
+``` powershell
+function Get-Programs {
+    $installedItems = New-Object System.Collections.ArrayList
+
+    foreach ($uninstallPath in Get-UninstallKeys) {
+        foreach ($appKeyName in $(Get-Item -Path ($uninstallPath.RegPath) -ErrorAction SilentlyContinue).GetSubKeyNames()) {
+            $installedItems.Add((New-InstalledItem -Scope $uninstallPath.Scope -RegValues (Get-RegValues -RegPath "$($uninstallPath.RegPath)\$appKeyName"))) | Out-Null
+        }
+    }
+
+    $columnNames = New-Object System.Collections.ArrayList
+    foreach($installedItem in $installedItems) {
+        foreach($regValue in $installedItem.RegValues) {
+            if ($regValue.Name -ne "") {
+                $columnNames.Add($regValue.Name) | Out-Null
+            }
+            else {
+                $columnNames.Add("WindowsKB") | Out-Null
+            }
+        }
+    }
+
+    $columnNames = $columnNames | Sort-Object | Get-Unique
+
+    $result = New-Object System.Collections.ArrayList
+    foreach($installedItem in $installedItems) {
+
+        $itemObj = New-Object -TypeName pscustomobject
+        Add-Member -InputObject $itemObj -Name "Scope" -MemberType NoteProperty -Value $installedItem.Scope
+
+        foreach($col in $columnNames) {
+            $found = $false
+            foreach($regValue in $installedItem.RegValues) {
+                if($col -eq $regValue.Name) {
+                    Add-Member -InputObject $itemObj -Name $col -MemberType NoteProperty -Value ([string]$regValue.Data) -Force
+                    $found = $true
+                }
+
+                if($col -eq "WindowsKB" -and $regValue.Name -eq "") {
+                    Add-Member -InputObject $itemObj -Name $col -MemberType NoteProperty -Value ([string]$regValue.Data) -Force
+                    $found = $true
+                }
+            }
+
+            if(-not $found) {
+                Add-Member -InputObject $itemObj -Name $col -MemberType NoteProperty -Value "" -Force
+            }
+        }
+
+        $result.Add($itemObj) | Out-Null
+    }
+
+    # Uncomment to see all software installed
+    # $result | Out-GridView -Wait
+
+    return $result
+}
+```
+
+``` powershell
+function Find-Software {
+    param(
+        [psobject[]]$DetectionRules
+    )
+
+    $programs = Get-Programs
+
+    $response = New-Object System.Collections.ArrayList
+    foreach($detectionRule in $DetectionRules) {
+
+        $found = $programs | Where-Object { $_.DisplayName -like $detectionRule.DispalyName -and $_.DisplayVersion -like $detectionRule.DisplayVersion -and ($_.Scope -eq "Machine" -or $_.Scope -eq $env:USERNAME) }
+
+        if($($found | Measure-Object).Count -gt 0){
+            $response.Add($true) | Out-Null
+        }
+        else {
+            $response.Add($false) | Out-Null
+        }
+    }
+
+    return $response
+}
+```
+
+## Put all together
+
+``` powershell
+$detectionRules = New-Object System.Collections.ArrayList
+
+#Detection rule example
+$detectionRules.Add((New-SWObject -DisplaName "*Google*" -DisplayVersion "*")) | Out-Null
+
+$swDetected = @(Find-Software -DetectionRules $detectionRules)
+if(-not $swDetected -contains $false) {
+   Write-Host "Installed"
+}
+else {
+
+}
+```
