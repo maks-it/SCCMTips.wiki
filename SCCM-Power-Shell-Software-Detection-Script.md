@@ -4,7 +4,7 @@ In this tutorial, I would like to explain how easelly is possible to create gene
 
 ## Script explanation
 
-This script contains several fundamental functions:
+This script contains several fundamental functions. The first one is `Get-RegValues`. This is standalone function, it takes registry key path as input, loop thought each registry key value and returns results as array. This function is not recursive and do not loop thought possible subkeys, what is in our case is not necessary.
 
 ``` powershell
 function Get-RegValues {
@@ -23,9 +23,7 @@ function Get-RegValues {
 }
 ```
 
-This function allows you to get registry key values and contained data.
-
-Helper functions:
+Helper functions are just usefull to beautify the code and write less. `New-UserObject`, `New-WinRegPath`, `InstalledItem` and `New-SWObject` are working in same manner and just creating Power Shell Custom Object with different member names.
 
 ``` powershell
 function New-UserObject {
@@ -87,7 +85,7 @@ function New-SWObject {
 }
 ```
 
-Other derived functions:
+Now we are arrived to the more complex, but in the same time more interesting part of this tutorial - core logic. The first function you see is `Get-UninstallKeys`. This functions evaluates operating system architecture and available Users. Based on, it prepares array with all Uninstall paths to retreive all installed software .
 
 ``` powershell
 function Get-UninstallKeys {
