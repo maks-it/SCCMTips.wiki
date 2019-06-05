@@ -14,6 +14,8 @@ This repositroy was creted to store and accumulate code snippets and knowledge a
 
 [Troubleshoot ConfigMgr Inventory Issues](Troubleshoot-ConfigMgr-Inventory-Issues)
 
+[SCCM Power Shell Software Detection Script](SCCM-Power-Shell-Software-Detection-Script)
+
 ### Additional info
 
 [SCCM Client Actions](SCCM-Client-Actions)

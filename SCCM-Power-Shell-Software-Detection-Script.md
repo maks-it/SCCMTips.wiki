@@ -6,6 +6,8 @@ In this tutorial, I would like to explain how easelly is possible to create gene
 
 This script contains several fundamental functions. The first one is `Get-RegValues`. This is standalone function, it takes registry key path as input, loop thought each registry key value and returns results as array. This function is not recursive and do not loop thought possible subkeys, what is in our case is not necessary.
 
+### 1. functions without dependencies (first layer functions)
+
 ``` powershell
 function Get-RegValues {
     param (
@@ -85,7 +87,16 @@ function New-SWObject {
 }
 ```
 
-Now we are arrived to the more complex, but in the same time more interesting part of this tutorial - core logic. The first function you see is `Get-UninstallKeys`. This functions evaluates operating system architecture and available Users. Based on, it prepares array with all Uninstall paths to retreive all installed software .
+### 2. functions with dependencies (second layer functions)
+
+Now we are arrived to the more complex, but in the same time more interesting part of this tutorial - core logic. The first function you see is `Get-UninstallKeys`. This functions evaluates operating system architecture and available Users. Based on, it prepares array with all Uninstall paths to retreive all installed software.
+
+>>>
+**Get-UninstallKeys** internal dependencies:
+
+* Get-UsersFromHiveList
+* New-WinRegPath
+>>>
 
 ``` powershell
 function Get-UninstallKeys {
@@ -106,6 +117,18 @@ function Get-UninstallKeys {
     return $result
 }
 ```
+
+### 3. functions with dependencies (third layer functions)
+
+This part gets all installed programs from retrived uninstall paths.
+
+>>>
+**Get-Programs** internal dependencies:
+
+* Get-UninstallKeys
+* Get-RegValues
+* New-InstalledItem
+>>>
 
 ``` powershell
 function Get-Programs {
@@ -166,6 +189,16 @@ function Get-Programs {
 }
 ```
 
+### 4. functions with dependencies (fourth layer functions)
+
+Here we search for installed software inside our full installed programs set.
+
+>>>
+**Find-Software** internal dependencies:
+
+* Get-Programs
+>>>
+
 ``` powershell
 function Find-Software {
     param(
@@ -193,11 +226,20 @@ function Find-Software {
 
 ## Put all together
 
+Last step where we set the software to search by DisplayName and DisplayVersion.
+
+>>>
+Internal dependencies:
+
+* New-SWObject
+* Find-Software
+>>>
+
 ``` powershell
 $detectionRules = New-Object System.Collections.ArrayList
 
 #Detection rule example
-$detectionRules.Add((New-SWObject -DisplaName "*Google*" -DisplayVersion "*")) | Out-Null
+$detectionRules.Add((New-SWObject -DisplaName "*Google*" -DisplayVersion "*74.0*")) | Out-Null
 
 $swDetected = @(Find-Software -DetectionRules $detectionRules)
 if(-not $swDetected -contains $false) {
@@ -207,3 +249,11 @@ else {
 
 }
 ```
+
+>>>
+**Note:** Into `if () {} else {}` we put `Write-Host` only when software is detected, the rest of the script has to do not produce any output, as output is used by SCCM to trig **success** state.
+>>>
+
+## Conclusions
+
+In this example we have seen how is possible to create very flexible software detection script in powershell for our Configuration Manager infrastructure. Source of this tutoria can be retreived [here ](https://github.com/maks-it/SCCMTips/tree/master/03%20-%20Software%20detection%20script).
